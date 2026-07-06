@@ -1,0 +1,8 @@
+{
+  "identifier": "default",
+  "description": "Meetrion ana pencere için varsayılan izinler",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

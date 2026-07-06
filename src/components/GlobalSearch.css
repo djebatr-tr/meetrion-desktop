@@ -1,0 +1,79 @@
+.gsearch-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 13.5px;
+  color: var(--muted);
+  cursor: pointer;
+  width: 260px;
+  max-width: 40vw;
+}
+.gsearch-trigger:hover { border-color: var(--accent); color: var(--ink-text); }
+
+@media (max-width: 900px) {
+  .gsearch-trigger { width: auto; flex: 1; min-width: 0; max-width: none; padding: 9px 12px; }
+  .gsearch-trigger-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gsearch-kbd { display: none; }
+}
+.gsearch-trigger-text { flex: 1; text-align: left; }
+.gsearch-kbd {
+  font-size: 11px;
+  background: var(--line);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--muted-dark);
+}
+
+.gsearch-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11,15,25,0.55);
+  backdrop-filter: blur(2px);
+  z-index: 200;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+}
+
+.gsearch-box {
+  width: 560px;
+  max-width: 92vw;
+  background: var(--paper-card);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.gsearch-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 18px 20px;
+  font-size: 15.5px;
+  outline: none;
+  background: transparent;
+  color: var(--ink-text);
+  font-family: var(--font-body);
+}
+
+.gsearch-results { max-height: 400px; overflow-y: auto; }
+
+.gsearch-empty { padding: 26px 20px; text-align: center; color: var(--muted); font-size: 13.5px; }
+
+.gsearch-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+.gsearch-item:hover { background: rgba(91,91,246,0.07); }
+.gsearch-icon { font-size: 18px; }
+.gsearch-item-title { font-size: 14px; font-weight: 700; }
+.gsearch-item-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }

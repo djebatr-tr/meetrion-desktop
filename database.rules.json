@@ -1,0 +1,40 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'superadmin' || (root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('companyId').val() === root.child('users').child($uid).child('companyId').val()))",
+        ".write": "auth != null && (auth.uid === $uid || root.child('users').child(auth.uid).child('role').val() === 'superadmin' || (root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('companyId').val() === root.child('users').child($uid).child('companyId').val()))"
+      }
+    },
+
+    "companies": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'superadmin'",
+      "$companyId": {
+        ".read": "auth != null && (root.child('users').child(auth.uid).child('companyId').val() === $companyId || root.child('users').child(auth.uid).child('role').val() === 'superadmin')",
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'superadmin' || root.child('users').child(auth.uid).child('companyId').val() === $companyId || (auth.uid + '_co') === $companyId)"
+      }
+    },
+
+    "inviteCodes": {
+      ".read": true,
+      "$code": {
+        ".write": "auth != null"
+      }
+    },
+
+    "licenses": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'superadmin'",
+      "$key": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      }
+    },
+
+    "dms": {
+      "$threadId": {
+        ".read": "auth != null && data.child('participants').child(auth.uid).exists()",
+        ".write": "auth != null && newData.child('participants').child(auth.uid).exists()"
+      }
+    }
+  }
+}
